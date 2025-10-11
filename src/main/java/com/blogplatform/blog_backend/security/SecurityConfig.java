@@ -99,11 +99,12 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // ✅ Allow multiple local origins (Vite/React + Docker)
+        // ✅ Allow multiple origins (development + production)
         configuration.setAllowedOrigins(List.of(
-                "http://localhost:3000",   // React (default)
-                "http://localhost:5173",   // Vite dev server
-                "http://localhost:3001"    // Docker frontend
+                "http://localhost:3000",   // React dev
+                "http://localhost:5173",   // Vite dev
+                "http://localhost:3001",   // Docker frontend
+                "https://blog-app-frontend-brown.vercel.app" // Vercel production
         ));
 
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -114,4 +115,5 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
 }
