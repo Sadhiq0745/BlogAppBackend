@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+@CrossOrigin(origins = "http://localhost:3001")
 @RestController
 @RequestMapping("/api/posts")
 public class PostController {
@@ -85,6 +86,14 @@ public class PostController {
     public List<Post> getAllPosts() {
         return postRepository.findAll();
     }
+
+    // ---------------- GET SINGLE POST BY ID ----------------
+    @GetMapping("/{id}")
+    public Post getPostById(@PathVariable String id) {
+        return postRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Post not found with id: " + id));
+    }
+
 
     // ---------------- GET POSTS BY AUTHOR ----------------
     @GetMapping("/author/{authorId}")
